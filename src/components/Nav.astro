@@ -1,0 +1,19 @@
+---
+const { current = '' } = Astro.props;
+---
+
+<header class="site-header">
+	<div class="container">
+		<a href="/" class="logo">
+			<img src="/images/MASTER.svg" alt="Ethyl" height="28" />
+		</a>
+		<nav class="site-nav">
+			<a href="/about" class:list={[{ active: current === 'about' }]}>About</a>
+			<a href="/services" class:list={[{ active: current === 'services' }]}>Services & Pricing</a>
+			<a href="/case-studies" class:list={[{ active: current === 'case-studies' }]}>Case Studies</a>
+			<a href="/articles" class:list={[{ active: current === 'articles' }]}>Articles</a>
+			<a href="/contact" class:list={[{ active: current === 'contact' }]}>Contact</a>
+			<a href="/booking" class="btn-nav">Get in touch</a>
+		</nav>
+	</div>
+</header>

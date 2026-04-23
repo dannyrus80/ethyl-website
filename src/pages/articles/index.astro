@@ -1,0 +1,129 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Articles — Ethyl">
+	<Nav current="articles" />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-label">Articles</p>
+				<h1 class="dot">Thoughts, opinions & the occasional rant</h1>
+				<p class="hero-sub">Ethyl has opinions. Here's where we write them down so we can point people to them instead of repeating ourselves.</p>
+			</div>
+		</section>
+
+		<section class="articles-list">
+			<div class="container">
+				<div class="articles-grid">
+					<a href="/articles/good-agency-relationship" class="article-card">
+						<span class="read-time">5 min read</span>
+						<h2>What an ethical agency relationship should look like</h2>
+						<p>Most businesses have had a bad one. Here's how to spot the difference before you sign anything.</p>
+						<span class="article-arrow">→</span>
+					</a>
+
+					<a href="/articles/in-house-vs-agency" class="article-card">
+						<span class="read-time">7 min read</span>
+						<h2>The in-house vs agency question nobody answers honestly</h2>
+						<p>Everyone has an opinion. Almost nobody gives you the full picture. Here's the conversation that usually gets left out.</p>
+						<span class="article-arrow">→</span>
+					</a>
+
+					<a href="/articles/what-big-charities-know" class="article-card">
+						<span class="read-time">6 min read</span>
+						<h2>What the big charities know about brand that small ones don't</h2>
+						<p>The credibility gap between what an NFP does and how it presents itself — and practical steps to close it without a full rebrand.</p>
+						<span class="article-arrow">→</span>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 72px 0 56px;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.page-hero h1 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 700;
+		max-width: 680px;
+		margin-bottom: 20px;
+		line-height: 1.1;
+	}
+
+	.hero-sub {
+		font-size: 1.1rem;
+		opacity: 0.6;
+		max-width: 520px;
+		font-weight: 400;
+	}
+
+	.articles-list {
+		padding: 72px 0 88px;
+	}
+
+	.articles-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 40px;
+	}
+
+	.article-card {
+		display: block;
+		text-decoration: none;
+		color: var(--slate);
+		border-top: 2px solid rgba(48,46,47,0.12);
+		padding-top: 28px;
+		transition: border-color 0.2s;
+	}
+
+	.article-card:hover {
+		border-color: var(--lellow);
+	}
+
+	.read-time {
+		display: block;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--lellow);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		margin-bottom: 14px;
+	}
+
+	.article-card h2 {
+		font-size: 1.1rem;
+		font-weight: 700;
+		line-height: 1.3;
+		margin-bottom: 12px;
+	}
+
+	.article-card p {
+		font-size: 0.9rem;
+		opacity: 0.6;
+		line-height: 1.65;
+		margin-bottom: 20px;
+		font-weight: 400;
+	}
+
+	.article-arrow {
+		display: block;
+		font-size: 1rem;
+		opacity: 0.3;
+		transition: opacity 0.2s;
+	}
+
+	.article-card:hover .article-arrow {
+		opacity: 1;
+	}
+</style>

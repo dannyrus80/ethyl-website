@@ -1,0 +1,208 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Services & Pricing — Ethyl">
+	<Nav current="services" />
+
+	<main>
+		<!-- Hero -->
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-label">Services & Pricing</p>
+				<h1 class="dot">Before you get started</h1>
+				<div class="hero-body">
+					<p>Most people arrive here knowing something needs fixing, but not always knowing what.</p>
+					<p>Think of Ethyl as a GPS. She won't take the wheel (her eyes aren't what they used to be anyway) — she just wants to make sure you know where you're going before you start driving.</p>
+					<p>Bad design isn't the most expensive mistake in branding. Heading confidently in the wrong direction is far worse. So the first conversation is always about the destination — and that conversation is free.</p>
+					<a href="/booking" class="btn">Book a free conversation →</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Services list -->
+		<section class="services-list">
+			<div class="container">
+				<p class="section-label">What Ethyl offers</p>
+				<h2 class="dot">If you already know your destination</h2>
+
+				<div class="service-row">
+					<div class="service-row-left">
+						<span class="service-num">01</span>
+						<h3>The Map</h3>
+						<p class="service-price">From $3,500</p>
+					</div>
+					<div class="service-row-right">
+						<p>Before anyone starts driving, you need to know where you're actually going. Your map is a working document — a clear picture of where your brand is today, where it needs to go, and a recommended path to get there. It includes an honest assessment of what's working, what isn't, specific recommendations for what needs to happen and in what order, and fixed pricing for whatever comes next.</p>
+						<p class="service-note">If next steps are with Ethyl, those options will always have fixed pricing. If they're not with Ethyl, we'll have recommendations for you there too.</p>
+						<a href="/services/the-map" class="btn btn--outline">Learn more →</a>
+					</div>
+				</div>
+
+				<div class="service-row">
+					<div class="service-row-left">
+						<span class="service-num">02</span>
+						<h3>Brand Identity</h3>
+						<p class="service-price">From $4,500</p>
+					</div>
+					<div class="service-row-right">
+						<p>The visual language that makes the map legible. Logo, colour, typography, and the system that holds it all together. Built practically, with your team and environment in mind — so they can use it right out of the box. That means it works in Canva or your AI design tool. It works when the designer is on holiday. It works when someone new joins and needs to make something tomorrow.</p>
+						<p class="service-note">Identity work is always grounded in strategy. If the foundations aren't there yet, we do that first.</p>
+						<a href="/services/brand-identity" class="btn btn--outline">Learn more →</a>
+					</div>
+				</div>
+
+				<div class="service-row">
+					<div class="service-row-left">
+						<span class="service-num">03</span>
+						<h3>BrandPocket</h3>
+						<p class="service-price">$1,795 standalone</p>
+					</div>
+					<div class="service-row-right">
+						<p>Your core brand, always on hand. BrandPocket is a digital brand guidelines product that gives your team a single source of truth for the things that never change — logo, colours, fonts, and how to use them correctly. No more hunting through old emails for the right file. No more asking the designer for a format you've never heard of.</p>
+						<p class="service-note">Included in every brand identity project, or available as a standalone if you already have a brand but nowhere to put it properly.</p>
+						<a href="/services/brandpocket" class="btn btn--outline">Learn more →</a>
+					</div>
+				</div>
+
+				<div class="service-row">
+					<div class="service-row-left">
+						<span class="service-num">04</span>
+						<h3>Design Support</h3>
+						<p class="service-price">By arrangement</p>
+					</div>
+					<div class="service-row-right">
+						<p>For when projects need doing and your team can't do it yet. Campaign work, large format printing, supplier liaison, gut-checks for your internal creative team — Ethyl can slot into how you work without taking over. The goal is always to build your capability, not replace it.</p>
+						<p class="service-note">No retainers. Scoped and priced per engagement.</p>
+						<a href="/services/design-support" class="btn btn--outline">Learn more →</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Not sure CTA -->
+		<section class="cta-band">
+			<div class="container">
+				<h2 class="dot">Not sure where you fit?</h2>
+				<p>That's fine. Most people aren't when they first get in touch. Tell Ethyl what's going on — she'll tell you honestly what she thinks, including if the answer is that she's not the right person for it.</p>
+				<a href="/booking" class="btn btn--dark">Book a free conversation →</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 72px 0 64px;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.page-hero h1 {
+		font-size: clamp(2.8rem, 5vw, 4rem);
+		font-weight: 700;
+		margin-bottom: 40px;
+	}
+
+	.hero-body {
+		max-width: 600px;
+	}
+
+	.hero-body p {
+		font-size: 1rem;
+		opacity: 0.7;
+		margin-bottom: 18px;
+		line-height: 1.75;
+		font-weight: 400;
+	}
+
+	.hero-body .btn {
+		margin-top: 8px;
+	}
+
+	/* Services list */
+	.services-list {
+		padding: 88px 0;
+		background-color: var(--off-white);
+	}
+
+	.services-list h2 {
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+		font-weight: 700;
+		margin-bottom: 64px;
+		max-width: 520px;
+		line-height: 1.15;
+	}
+
+	.service-row {
+		display: grid;
+		grid-template-columns: 240px 1fr;
+		gap: 56px;
+		padding: 52px 0;
+		border-top: 1px solid rgba(48,46,47,0.12);
+	}
+
+	.service-row:last-child {
+		border-bottom: 1px solid rgba(48,46,47,0.12);
+	}
+
+	.service-num {
+		display: block;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--lellow);
+		margin-bottom: 10px;
+		letter-spacing: 0.08em;
+	}
+
+	.service-row-left h3 {
+		font-size: 1.3rem;
+		font-weight: 700;
+		margin-bottom: 8px;
+	}
+
+	.service-price {
+		font-size: 0.9rem;
+		opacity: 0.5;
+		font-weight: 400;
+	}
+
+	.service-row-right p {
+		font-size: 0.95rem;
+		opacity: 0.7;
+		line-height: 1.75;
+		margin-bottom: 16px;
+		font-weight: 400;
+	}
+
+	.service-note {
+		font-style: italic;
+		opacity: 0.5 !important;
+		font-size: 0.875rem !important;
+		margin-bottom: 24px !important;
+	}
+
+	/* CTA band */
+	.cta-band {
+		padding: 88px 0;
+		text-align: center;
+	}
+
+	.cta-band h2 {
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	.cta-band p {
+		font-size: 1rem;
+		opacity: 0.6;
+		max-width: 480px;
+		margin: 0 auto 32px;
+		line-height: 1.6;
+		font-weight: 400;
+	}
+</style>

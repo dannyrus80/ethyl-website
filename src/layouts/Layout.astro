@@ -1,23 +1,321 @@
+---
+const { title = "Ethyl — A Branding Agency" } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
+<style is:global>
+	@font-face {
+		font-family: 'EthylScript';
+		src: url('/fonts/EthylScript-Regular.otf') format('opentype'),
+			 url('/fonts/EthylScript-Regular.ttf') format('truetype');
+		font-weight: normal;
+		font-style: normal;
+	}
+
+	:root {
+		--slate: #302e2f;
+		--lellow: #ffcb05;
+		--white: #ffffff;
+		--off-white: #f5f2eb;
+		--light-grey: #f0eeea;
+		--mid-grey: #888888;
+		--dark: #1a1a1a;
+		--font-main: 'Sora', sans-serif;
+		--font-script: 'EthylScript', cursive;
+		--max-width: 1100px;
+		--content-width: 860px;
+	}
+
+	*, *::before, *::after {
+		box-sizing: border-box;
 		margin: 0;
-		width: 100%;
-		height: 100%;
+		padding: 0;
+	}
+
+	html {
+		font-size: 17px;
+	}
+
+	body {
+		font-family: var(--font-main);
+		font-weight: 400;
+		color: var(--slate);
+		background-color: var(--white);
+		line-height: 1.7;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1, h2, h3, h4 {
+		font-weight: 700;
+		line-height: 1.1;
+	}
+
+	p {
+		font-weight: 400;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	img, svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	/* Yellow highlight span for headings */
+	.hl {
+		color: var(--lellow);
+	}
+
+	/* Yellow fullstop helper */
+	.dot::after {
+		content: '.';
+		color: var(--lellow);
+	}
+
+	/* Containers */
+	.container {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: 0 48px;
+	}
+
+	.container--narrow {
+		max-width: var(--content-width);
+		margin: 0 auto;
+		padding: 0 48px;
+	}
+
+	/* Global nav */
+	.site-header {
+		padding: 20px 0;
+		background: var(--white);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.site-header .container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.logo img {
+		height: 28px;
+		width: auto;
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: 32px;
+	}
+
+	.site-nav a {
+		font-size: 0.875rem;
+		font-weight: 400;
+		text-decoration: none;
+		color: var(--slate);
+		opacity: 0.55;
+		transition: opacity 0.2s;
+	}
+
+	.site-nav a:hover {
+		opacity: 1;
+	}
+
+	.site-nav a.active {
+		opacity: 1;
+		font-weight: 500;
+	}
+
+	.btn-nav {
+		display: inline-block;
+		background-color: var(--lellow);
+		color: var(--slate) !important;
+		opacity: 1 !important;
+		padding: 10px 22px;
+		text-decoration: none;
+		font-weight: 600 !important;
+		font-size: 0.875rem;
+		border-radius: 100px;
+		transition: opacity 0.2s !important;
+		white-space: nowrap;
+	}
+
+	.btn-nav:hover {
+		opacity: 0.8 !important;
+	}
+
+	/* Global buttons */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background-color: var(--lellow);
+		color: var(--slate);
+		padding: 13px 26px;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 0.9rem;
+		border-radius: 100px;
+		transition: opacity 0.2s;
+		border: none;
+		cursor: pointer;
+	}
+
+	.btn:hover {
+		opacity: 0.8;
+	}
+
+	.btn--dark {
+		background-color: var(--slate);
+		color: var(--white);
+	}
+
+	.btn--outline {
+		background-color: transparent;
+		color: var(--slate);
+		border: 1.5px solid rgba(48,46,47,0.3);
+	}
+
+	.btn--outline:hover {
+		border-color: var(--slate);
+		opacity: 1;
+	}
+
+	/* Section label */
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.72rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--slate);
+		opacity: 0.45;
+		margin-bottom: 20px;
+	}
+
+	.section-label::before {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		background-color: var(--lellow);
+		border-radius: 50%;
+		flex-shrink: 0;
+	}
+
+	/* Dark callout box */
+	.callout-dark {
+		background-color: var(--dark);
+		color: var(--white);
+		padding: 36px;
+		border-radius: 4px;
+	}
+
+	.callout-dark blockquote,
+	.callout-dark p {
+		font-size: 1.15rem;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	.callout-dark cite {
+		display: block;
+		font-size: 0.8rem;
+		opacity: 0.45;
+		font-style: normal;
+		margin-top: 14px;
+	}
+
+	/* Global footer */
+	.site-footer {
+		background-color: var(--dark);
+		color: var(--white);
+		padding: 64px 0 32px;
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 48px;
+		margin-bottom: 48px;
+	}
+
+	.footer-brand p {
+		font-size: 0.875rem;
+		opacity: 0.5;
+		margin-top: 16px;
+		line-height: 1.5;
+	}
+
+	.footer-nav-label,
+	.footer-contact-label {
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		opacity: 0.4;
+		margin-bottom: 16px;
+	}
+
+	.footer-nav-links {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.footer-nav-links a {
+		font-size: 0.9rem;
+		text-decoration: none;
+		color: var(--white);
+		opacity: 0.6;
+		transition: opacity 0.2s;
+	}
+
+	.footer-nav-links a:hover {
+		opacity: 1;
+	}
+
+	.footer-contact p {
+		font-size: 0.875rem;
+		opacity: 0.6;
+		line-height: 1.6;
+		margin-bottom: 16px;
+	}
+
+	.footer-bottom {
+		border-top: 1px solid rgba(255,255,255,0.08);
+		padding-top: 24px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.footer-bottom p {
+		font-size: 0.8rem;
+		opacity: 0.3;
 	}
 </style>

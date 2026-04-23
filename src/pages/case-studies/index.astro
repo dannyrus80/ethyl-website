@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Case Studies — Ethyl">
+	<Nav current="case-studies" />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-label">Case Studies</p>
+				<h1 class="dot">Every client comes in with something that looks like a branding problem</h1>
+				<p class="hero-sub">Here's what happened when we looked a bit closer.</p>
+			</div>
+		</section>
+
+		<section class="case-studies-list">
+			<div class="container">
+				<div class="case-grid">
+					<a href="/case-studies/claremont" class="case-card">
+						<span class="case-pill">Case Study</span>
+						<p class="case-client">Claremont College, Randwick</p>
+						<h2>They wanted to stop needing an agency. So we built them one inside their own team.</h2>
+						<p class="case-excerpt">Claremont College had a creative agency. The work was fine but the relationship wasn't. The invoices kept coming. The dependency kept growing.</p>
+						<span class="case-arrow">→</span>
+					</a>
+
+					<a href="/case-studies/lokahi" class="case-card">
+						<span class="case-pill">Case Study</span>
+						<p class="case-client">The Lokahi Foundation</p>
+						<h2>A brand refresh that turned into a decade-long relationship, on their terms.</h2>
+						<p class="case-excerpt">Some client relationships outlast the original project by many years. This is one of them.</p>
+						<span class="case-arrow">→</span>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 72px 0 56px;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.page-hero h1 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 700;
+		max-width: 720px;
+		margin-bottom: 20px;
+		line-height: 1.1;
+	}
+
+	.hero-sub {
+		font-size: 1.1rem;
+		opacity: 0.6;
+		font-weight: 400;
+	}
+
+	.case-studies-list {
+		padding: 72px 0 88px;
+	}
+
+	.case-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 40px;
+	}
+
+	.case-card {
+		display: block;
+		text-decoration: none;
+		color: var(--slate);
+		border-top: 2px solid rgba(48,46,47,0.12);
+		padding-top: 32px;
+		transition: border-color 0.2s;
+	}
+
+	.case-card:hover {
+		border-color: var(--lellow);
+	}
+
+	.case-pill {
+		display: inline-block;
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		background-color: var(--lellow);
+		color: var(--slate);
+		padding: 4px 12px;
+		border-radius: 100px;
+		margin-bottom: 20px;
+	}
+
+	.case-client {
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--lellow);
+		margin-bottom: 14px;
+	}
+
+	.case-card h2 {
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1.3;
+		margin-bottom: 14px;
+	}
+
+	.case-excerpt {
+		font-size: 0.9rem;
+		opacity: 0.6;
+		line-height: 1.65;
+		margin-bottom: 24px;
+		font-weight: 400;
+	}
+
+	.case-arrow {
+		display: block;
+		font-size: 1.1rem;
+		opacity: 0.3;
+		transition: opacity 0.2s;
+	}
+
+	.case-card:hover .case-arrow {
+		opacity: 1;
+	}
+</style>

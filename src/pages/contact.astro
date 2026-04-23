@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Contact — Ethyl">
+	<Nav current="contact" />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-label">Contact</p>
+				<h1 class="dot">Ethyl's easy to find and straight to the point</h1>
+				<p class="hero-sub">Tell her what's going on — where you are, what's not working, what you've already tried. She'll come back with an honest read on whether she can help, and what that might look like.</p>
+			</div>
+		</section>
+
+		<section class="contact-body">
+			<div class="container">
+				<div class="contact-grid">
+					<div class="contact-form">
+						<form name="contact" method="POST" data-netlify="true">
+							<input type="hidden" name="form-name" value="contact" />
+							<div class="form-field">
+								<label for="name">Name</label>
+								<input type="text" id="name" name="name" placeholder="What should we call you?" required />
+							</div>
+							<div class="form-field">
+								<label for="email">Email</label>
+								<input type="email" id="email" name="email" placeholder="your@email.com" required />
+							</div>
+							<div class="form-field">
+								<label for="message">Message</label>
+								<textarea id="message" name="message" placeholder="Where you are, what's not working, what you've already tried." rows="6" required></textarea>
+							</div>
+							<button type="submit" class="btn">Send message →</button>
+						</form>
+					</div>
+					<div class="contact-aside">
+						<div class="contact-detail">
+							<span class="contact-icon">📍</span>
+							<div>
+								<p class="contact-label">Location</p>
+								<p>Working from wherever the tea is strongest.</p>
+							</div>
+						</div>
+						<div class="callout-dark">
+							<blockquote>
+								"No forms. No funnels. No automated response pretending to be a person."
+							</blockquote>
+							<p>And if you're not sure whether it's even worth reaching out — it probably is. The first conversation costs nothing and goes nowhere unless it should.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 72px 0 56px;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.page-hero h1 {
+		font-size: clamp(1.8rem, 4vw, 2.8rem);
+		font-weight: 700;
+		max-width: 640px;
+		margin-bottom: 20px;
+		line-height: 1.1;
+	}
+
+	.hero-sub {
+		font-size: 1.1rem;
+		opacity: 0.65;
+		max-width: 560px;
+		line-height: 1.7;
+		font-weight: 400;
+	}
+
+	.contact-body {
+		padding: 72px 0 88px;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 80px;
+		align-items: start;
+	}
+
+	/* Form */
+	.form-field {
+		margin-bottom: 24px;
+	}
+
+	.form-field label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 600;
+		margin-bottom: 8px;
+	}
+
+	.form-field input,
+	.form-field textarea {
+		width: 100%;
+		padding: 12px 16px;
+		border: 1.5px solid rgba(48,46,47,0.15);
+		border-radius: 6px;
+		font-family: var(--font-main);
+		font-size: 0.95rem;
+		font-weight: 400;
+		color: var(--slate);
+		background: var(--white);
+		transition: border-color 0.2s;
+		outline: none;
+	}
+
+	.form-field input:focus,
+	.form-field textarea:focus {
+		border-color: var(--slate);
+	}
+
+	.form-field textarea {
+		resize: vertical;
+		min-height: 140px;
+	}
+
+	/* Aside */
+	.contact-aside {
+		padding-top: 8px;
+	}
+
+	.contact-detail {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+		margin-bottom: 32px;
+	}
+
+	.contact-icon {
+		font-size: 1.1rem;
+		margin-top: 2px;
+	}
+
+	.contact-label {
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		opacity: 0.5;
+		margin-bottom: 4px;
+	}
+
+	.contact-detail p:last-child {
+		font-size: 0.95rem;
+		opacity: 0.7;
+		font-weight: 400;
+	}
+</style>

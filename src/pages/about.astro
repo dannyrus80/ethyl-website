@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="About — Ethyl">
+	<Nav current="about" />
+
+	<main>
+		<!-- Hero -->
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-label">About Ethyl</p>
+				<h1 class="dot">Meet Ethyl</h1>
+			</div>
+		</section>
+
+		<!-- Intro -->
+		<section class="about-intro">
+			<div class="container">
+				<div class="about-intro-grid">
+					<div class="about-intro-text">
+						<p>She's a little old lady with a cup of tea, a blanket on her lap, and absolutely no patience for marketing nonsense.</p>
+						<p>And what Ethyl will tell you is what we haven't heard many say before her: her job is to make herself unnecessary.</p>
+						<p>Not because she doesn't care about the work — she cares deeply. But because the measure of a good engagement isn't how much you need her at the end of it; it's how little.</p>
+						<p>A lot of agencies build in the opposite direction. They keep the source files; make themselves the single point of contact for everything; structure the relationship so that leaving feels complicated and staying feels easier. That's a dependency, not a partnership.</p>
+					</div>
+					<div class="about-intro-quote">
+						<div class="callout-dark">
+							<blockquote>
+								"Ethyl does it the other way around. She figures out what's actually going on, builds something your team can run without her — then hands over everything and gets out of your way."
+							</blockquote>
+							<cite>— That's the whole model</cite>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Terms section -->
+		<section class="about-terms">
+			<div class="container--narrow">
+				<p>If you want her to stick around after that, that conversation is always on your terms. What you actually need and how often, and what makes sense for your organisation. Not a retainer that quietly inflates or work you didn't ask for — just whatever genuinely helps.</p>
+				<p>Some clients keep Ethyl around for years. Others move on after the first engagement. Both are fine.</p>
+			</div>
+		</section>
+
+		<!-- Danny section -->
+		<section class="about-danny">
+			<div class="container">
+				<div class="about-danny-grid">
+					<div class="about-danny-text">
+						<p class="section-label">The person behind Ethyl</p>
+						<h2 class="dot">Meet Danny</h2>
+						<p>Ethyl was created by Danny Ruspandini, a Sydney-based brand strategist and designer since the early 2000s, with a list of clients from small Aussie businesses, national NFPs and charities, and global household names.</p>
+						<p>I mostly like working with Aussie NFPs and charities, and if you're in the climate tech space, we have a lot of time for you legends.</p>
+						<p>I've tried to build my career doing what Ethyl now does openly: listening before speaking, diagnosing before designing, and building practical brands that work for the people who have to live inside them every day — not just brands that look good in a pitch deck.</p>
+						<p>Through Ethyl, I embraced the get-rid-of-us model after growing weary of watching good organisations with good people be dragged through agency retainers long after they should have expired. The quality never suffers from this approach. Just the retainer.</p>
+					</div>
+					<div class="about-danny-aside">
+						<h3>Why people stick around</h3>
+						<p>Hiring an agency is annoying. Nobody really wants to do it.</p>
+						<p>But once in a while you might stumble onto one that makes you feel like you've been let in on something a little different — dry, honest, on your side.</p>
+						<p>Ethyl hopes to be that.</p>
+						<p><strong>So pull up a chair. We have tea.</strong></p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA band -->
+		<section class="cta-band">
+			<div class="container">
+				<h2 class="dot">Sound like your kind of agency?</h2>
+				<p>The first conversation costs nothing and goes nowhere unless it should.</p>
+				<a href="/booking" class="btn">Get in touch →</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 72px 0 56px;
+		border-bottom: 1px solid rgba(48,46,47,0.08);
+	}
+
+	.page-hero h1 {
+		font-size: clamp(2.8rem, 5vw, 4rem);
+		font-weight: 700;
+	}
+
+	/* Intro */
+	.about-intro {
+		padding: 80px 0;
+	}
+
+	.about-intro-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 72px;
+		align-items: start;
+	}
+
+	.about-intro-text p {
+		font-size: 1rem;
+		opacity: 0.7;
+		margin-bottom: 20px;
+		line-height: 1.75;
+		font-weight: 400;
+	}
+
+	.about-intro-text p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Terms */
+	.about-terms {
+		background-color: var(--off-white);
+		padding: 72px 0;
+	}
+
+	.about-terms p {
+		font-size: 1.15rem;
+		line-height: 1.75;
+		opacity: 0.75;
+		margin-bottom: 20px;
+		font-weight: 400;
+	}
+
+	.about-terms p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Danny */
+	.about-danny {
+		padding: 88px 0;
+	}
+
+	.about-danny-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 72px;
+		align-items: start;
+	}
+
+	.about-danny-text h2 {
+		font-size: clamp(2rem, 3.5vw, 2.8rem);
+		font-weight: 700;
+		margin-bottom: 28px;
+	}
+
+	.about-danny-text p {
+		font-size: 1rem;
+		opacity: 0.7;
+		margin-bottom: 18px;
+		line-height: 1.75;
+		font-weight: 400;
+	}
+
+	.about-danny-text p:last-child {
+		margin-bottom: 0;
+	}
+
+	.about-danny-aside h3 {
+		font-size: 1.2rem;
+		font-weight: 700;
+		margin-bottom: 18px;
+	}
+
+	.about-danny-aside p {
+		font-size: 0.95rem;
+		opacity: 0.65;
+		margin-bottom: 14px;
+		line-height: 1.7;
+		font-weight: 400;
+	}
+
+	.about-danny-aside p:last-child {
+		opacity: 0.9;
+		margin-bottom: 0;
+	}
+
+	/* CTA band */
+	.cta-band {
+		background-color: var(--off-white);
+		padding: 88px 0;
+		text-align: center;
+	}
+
+	.cta-band h2 {
+		font-size: clamp(1.8rem, 3vw, 2.6rem);
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	.cta-band p {
+		font-size: 1rem;
+		opacity: 0.6;
+		max-width: 380px;
+		margin: 0 auto 32px;
+		font-weight: 400;
+	}
+</style>
